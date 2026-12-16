@@ -128,7 +128,7 @@ function render(){
  const list=$('#list'),offset=list.scrollTop;list.replaceChildren();
  for(const x of items){
   const row=el('div');row.className='item';
-  const img=el('img');img.src='thumbs/'+x.id+'.jpg';img.alt='';
+  const img=el('img');img.src='thumbs/'+x.id+'.jpg?v=2';img.alt='';
   const name=el('button',label(x));name.append(el('span',names[vote(x.id)]||'No vote'));
   if(note(x.id))name.append(el('small',note(x.id)));
   const edit=el('button',note(x.id)?'Edit':'Note');edit.setAttribute('aria-label','Note for '+x.id);
@@ -173,7 +173,7 @@ async function init(){
   const b=el('button',name.split(' ').pop());b.dataset.g=g;b.onclick=()=>go(items.findIndex(x=>x.group===g));$('nav').append(b);
  }
  items.forEach((x,i)=>{
-  const a=el('article'),img=el('img');img.src='thumbs/'+x.id+'.jpg';img.alt=label(x);a.append(img);
+  const a=el('article'),img=el('img');img.src='thumbs/'+x.id+'.jpg?v=2';img.alt=label(x);a.append(img);
   a.onclick=()=>{if(i===cur)toggle()};feed.append(a);slides.push(a);
  });
  pool.forEach(v=>{v.onplaying=()=>{if(v!==curVideo()||editor.open||summary.open||slides[cur].classList.contains('paused'))v.pause();else v.classList.add('on')}});

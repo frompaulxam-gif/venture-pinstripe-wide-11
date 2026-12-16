@@ -2,7 +2,7 @@
 const pool=[0,1].map(()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.loop=true;v.preload="auto";v.disableRemotePlayback=true;return v});
 
 /* Cache complete MP4s on opening. Only the two players need a live blob URL. */
-const mediaPath=id=>"media/"+encodeURIComponent(id)+".mp4";
+const mediaPath=id=>"media/"+encodeURIComponent(id)+".mp4?v=2";
 const clipCache=(()=>{
   const ready=new Set(), queue=new Set(), busy=new Set(), failures=new Map(), listeners=new Map();
   const memory=new Map(), limit=160*1024*1024;
@@ -38,7 +38,7 @@ const clipCache=(()=>{
     const ordered=all.slice(first).concat(all.slice(0,first)).filter(x=>x.kind!=="image");
     const byURL=new Map(ordered.map(x=>[key(x.id),x.id]));total=ordered.length;ordered.forEach(x=>queue.add(x.id));progress();
     const prefix="tiktokreview:mp4:"+new URL(".",document.baseURI).pathname+":";
-    const name=prefix+"wide11-01";
+    const name=prefix+"wide11-02";
     opening=(async()=>{
       try{
         disk=await caches.open(name);
