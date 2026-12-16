@@ -80,9 +80,10 @@ async function sync(){
 function update(){
  if(cur<0)return;
  const x=items[cur];
- $('#position').textContent=x.id+'  /  '+x.tag+'   ·   '+(cur+1)+' of 8';
+ document.title=x.title+' · '+(cur+1)+'/'+items.length+' · Pinstripe [11]';
+ $('#position').textContent=x.id+'  /  '+x.tag+'   ·   '+(cur+1)+' of '+items.length;
  $('#title').textContent=x.title;
- $('#count').textContent=items.filter(i=>vote(i.id)).length+'/8';
+ $('#count').textContent=items.filter(i=>vote(i.id)).length+'/'+items.length;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',vote(x.id)===b.dataset.v));
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===x.group));
  $('#note').classList.toggle('has',!!note(x.id));$('#note span').textContent=note(x.id)?'Edit note':'Note';
@@ -121,14 +122,14 @@ function cast(v){
  if(cur<0||editor.open||summary.open)return;
  const id=items[cur].id,next=vote(id)===v?'':v;
  change(id,{v:next,t:Date.now()});msg(names[next]||'Vote cleared');clearTimeout(advance);
- if(next)advance=setTimeout(()=>{if(cur<7)go(cur+1);else picks()},440);
+ if(next)advance=setTimeout(()=>{if(cur<items.length-1)go(cur+1);else picks()},440);
 }
 const el=(t,s)=>{const e=document.createElement(t);e.textContent=s||'';return e};
 function render(){
  const list=$('#list'),offset=list.scrollTop;list.replaceChildren();
  for(const x of items){
   const row=el('div');row.className='item';
-  const img=el('img');img.src='thumbs/'+x.id+'.jpg?v=2';img.alt='';
+  const img=el('img');img.src='thumbs/'+x.id+'.jpg?v=3';img.alt='';
   const name=el('button',label(x));name.append(el('span',names[vote(x.id)]||'No vote'));
   if(note(x.id))name.append(el('small',note(x.id)));
   const edit=el('button',note(x.id)?'Edit':'Note');edit.setAttribute('aria-label','Note for '+x.id);
@@ -168,12 +169,12 @@ document.onkeydown=e=>{
  else if(k==='N'){e.preventDefault();editNote(items[cur])}else if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
 };
 async function init(){
- const data=await (await fetch('feed.json')).json();items=data.items;
+ const data=await (await fetch('feed.json?v=3')).json();items=data.items;
  for(const [g,name] of Object.entries(data.groups)){
-  const b=el('button',name.split(' ').pop());b.dataset.g=g;b.onclick=()=>go(items.findIndex(x=>x.group===g));$('nav').append(b);
+  const b=el('button',g==='5'?'Fresh':name.split(' ').pop());b.dataset.g=g;b.setAttribute('aria-label',g==='5'?'Fresh Flow clips':name+' pair');b.onclick=()=>go(items.findIndex(x=>x.group===g));$('nav').append(b);
  }
  items.forEach((x,i)=>{
-  const a=el('article'),img=el('img');img.src='thumbs/'+x.id+'.jpg?v=2';img.alt=label(x);a.append(img);
+  const a=el('article'),img=el('img');img.src='thumbs/'+x.id+'.jpg?v=3';img.alt=label(x);a.append(img);
   a.onclick=()=>{if(i===cur)toggle()};feed.append(a);slides.push(a);
  });
  pool.forEach(v=>{v.onplaying=()=>{if(v!==curVideo()||editor.open||summary.open||slides[cur].classList.contains('paused'))v.pause();else v.classList.add('on')}});
