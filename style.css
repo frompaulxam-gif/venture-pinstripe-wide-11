@@ -48,4 +48,7 @@ textarea{display:block;margin-top:12px;width:100%;padding:14px;resize:none;backg
 @media(max-height:730px){header{padding-top:env(safe-area-inset-top,0px)}nav button{height:38px}footer{padding:7px 12px calc(7px + var(--s))}.rail{margin-top:6px}.rail button{min-height:54px}h1{font-size:18px}}
 @media(min-width:700px){dialog{margin:auto;border-radius:20px}}
 @media(max-height:450px) and (orientation:landscape){main{width:100%;grid-template-columns:1fr min(60vw,72dvh) 1fr;grid-template-rows:1fr}header,footer{align-self:center}nav,.rail,header .row{display:grid;grid-template-columns:1fr 1fr}header .row{grid-template-columns:1fr;text-align:center}#position{font-size:10px}}
-nav button[data-g="5"]{color:#c4e5d1}nav button[data-g="5"][aria-current=true]{border-color:#c4e5d1}button:focus-visible{outline:2px solid #c4e5d1;outline-offset:-3px}
+nav button small{display:block;font-size:10px;line-height:1.2;font-weight:500;margin-top:2px}
+nav button[aria-current=true]{color:var(--mint);border-color:var(--mint)}
+nav button{font-size:clamp(12px,3.45vw,14px);height:46px}
+button:focus-visible{outline:2px solid #c4e5d1;outline-offset:-3px}

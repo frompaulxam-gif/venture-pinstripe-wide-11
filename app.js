@@ -85,7 +85,7 @@ function update(){
  $('#title').textContent=x.title;
  $('#count').textContent=items.filter(i=>vote(i.id)).length+'/'+items.length;
  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',vote(x.id)===b.dataset.v));
- document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===x.group));
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.g===(Number(x.group)<5?'1':x.group)));
  $('#note').classList.toggle('has',!!note(x.id));$('#note span').textContent=note(x.id)?'Edit note':'Note';
  if(summary.open)render();
 }
@@ -169,16 +169,18 @@ document.onkeydown=e=>{
  else if(k==='N'){e.preventDefault();editNote(items[cur])}else if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
 };
 async function init(){
- const data=await (await fetch('feed.json?v=3')).json();items=data.items;
- for(const [g,name] of Object.entries(data.groups)){
-  const b=el('button',g==='5'?'Fresh':name.split(' ').pop());b.dataset.g=g;b.setAttribute('aria-label',g==='5'?'Fresh Flow clips':name+' pair');b.onclick=()=>go(items.findIndex(x=>x.group===g));$('nav').append(b);
+ const data=await (await fetch('feed.json?v=4')).json();items=data.items;
+ for(const [g,name,range] of [['1','Pairs','01–08'],['5','Pullback','09–13'],['6','New takes','14–16'],['7','New edits','17–20']]){
+  const b=el('button',name);b.append(el('small',range));b.dataset.g=g;b.onclick=()=>go(items.findIndex(x=>x.group===g),true);$('nav').append(b);
  }
  items.forEach((x,i)=>{
   const a=el('article'),img=el('img');img.src='thumbs/'+x.id+'.jpg?v=3';img.alt=label(x);a.append(img);
   a.onclick=()=>{if(i===cur)toggle()};feed.append(a);slides.push(a);
  });
  pool.forEach(v=>{v.onplaying=()=>{if(v!==curVideo()||editor.open||summary.open||slides[cur].classList.contains('paused'))v.pause();else v.classList.add('on')}});
- const start=Math.max(0,items.findIndex(x=>!vote(x.id)));
+ const first=new URLSearchParams(location.search).get('start')==='14'?13:0;
+ const nextOpen=items.findIndex((x,i)=>i>=first&&!vote(x.id));
+ const start=nextOpen<0?first:nextOpen;
  sound();clipCache.start(items,start);go(start,true);setup().catch(()=>$('#sync').textContent='Saved on this device');
 }
 init().catch(()=>feed.textContent='Could not load the videos. Refresh to try again.');
