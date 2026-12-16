@@ -1,0 +1,1 @@
+const CONFIG={"key":"tiktokreview:venture-pinstripe-wide-11"};
